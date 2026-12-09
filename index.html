@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Convención UMA 2027 · Comparador de hoteles</title>
+<style>
+:root{
+  --ink:#14171a; --mute:#5d6670; --line:#dfe3e7; --bg:#f4f5f3; --card:#ffffff;
+  --accent:#0b5d57; --accent-soft:#e3f0ee;
+  --ok:#1d7a46; --ok-bg:#e4f3ea; --warn:#9a6200; --warn-bg:#fbf0d9; --no:#a8322b; --no-bg:#f8e4e2;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:15px}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--ink);color:#fff;padding:34px 0 28px}
+header .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fd6cf;margin:0 0 8px}
+header h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:#c9d0d6;max-width:780px}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#2c3238;margin-top:24px;border:1px solid #2c3238}
+.req div{background:#1c2024;padding:12px 14px}
+.req b{display:block;font-size:20px;font-weight:700;color:#fff}
+.req span{font-size:12px;color:#aab3bb}
+.notice{background:var(--warn-bg);border-left:4px solid var(--warn);padding:12px 16px;margin:22px 0;font-size:14px}
+.notice b{color:var(--warn)}
+h2{font-size:20px;margin:34px 0 12px;letter-spacing:-.01em}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;background:#fafbfa}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)} .tag.warn{background:var(--warn-bg);color:var(--warn)} .tag.no{background:var(--no-bg);color:var(--no)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #c3c9cf;background:#fff;border-radius:99px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+select,input[type=range]{font-family:inherit;font-size:13px}
+select{padding:6px 8px;border:1px solid #c3c9cf;border-radius:6px;background:#fff}
+.bar label{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.ph{height:170px;background:linear-gradient(135deg,#0b5d57,#14171a);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .dest{position:absolute;left:12px;top:12px;background:rgba(20,23,26,.82);color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px}
+.ph .noimg{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;color:#cfe6e2;font-size:13px}
+.body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0;font-size:18px;line-height:1.2}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:2px 0}
+.kv div span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.kv div b{font-size:14px;font-weight:600}
+.note{font-size:13.5px;color:#333a41;margin:0}
+.est{background:var(--accent-soft);padding:9px 11px;font-size:13px}
+.est b{font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal a{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9ecee;text-decoration:none}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal span{position:absolute;left:0;right:0;bottom:0;background:rgba(20,23,26,.78);color:#fff;font-size:10.5px;padding:3px 5px;line-height:1.2}
+.ct{border:1px solid var(--line);padding:9px 11px;font-size:13px;display:grid;gap:5px}
+.ct .cth{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.ct i{display:block;font-style:normal;font-size:11.5px;color:var(--mute)}
+.ct a{word-break:break-word}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.foot label{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:600}
+.cmpbar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 20px;display:none;justify-content:center;gap:16px;align-items:center;z-index:10;font-size:14px}
+.cmpbar button,.btn{background:#fff;color:var(--ink);border:0;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.cmpbar button.ghost{background:transparent;color:#fff;border:1px solid #6b747c;font-weight:500}
+#cmp td:first-child,#cmp th:first-child{position:sticky;left:0;background:#fafbfa;font-weight:600;min-width:150px}
+ol.steps{background:var(--card);border:1px solid var(--line);padding:16px 16px 16px 36px;margin:0}
+ol.steps li{margin:6px 0}
+footer{color:var(--mute);font-size:12.5px;padding:30px 0 90px}
+.src{columns:2 320px;font-size:13px;padding-left:18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Grupo UMA · Convención Nacional de Aliados Comerciales · Documento interno de trabajo</p>
+    <h1>Convención UMA 2027<br>Comparador de hoteles</h1>
+    <p>Primer barrido de hoteles todo incluido con centro de convenciones en los cinco destinos a cotizar. Capacidades tomadas de las fichas de eventos de cada hotel; tarifas públicas de referencia, no de grupo.</p>
+    <div class="req">
+      <div><b>2 – 4 mar 2027</b><span>Martes a jueves · 2 noches</span></div>
+      <div><b>300</b><span>Asistentes</span></div>
+      <div><b>210</b><span>Habitaciones: 90 dobles + 120 sencillas</span></div>
+      <div><b>420</b><span>Noches-habitación</span></div>
+      <div><b>Salón 300 pax</b><span>Centro de convenciones, 2 al 4 de marzo</span></div>
+      <div><b>Salón 30 pax</b><span>3 de marzo · 5 horas</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice"><b>Qué está validado y qué no.</b> Las capacidades de salones y el número de habitaciones vienen de fuentes publicadas (enlazadas en cada tarjeta). La <b>disponibilidad para el 2 al 4 de marzo no se puede validar en línea</b>: un bloque de 210 habitaciones más salones solo lo confirma el área de grupos de cada hotel con una solicitud formal. Las tarifas son precios públicos por habitación y noche para 2 adultos, consultados en diciembre de 2026, casi siempre para otras fechas; sirven para ordenar opciones, no para presupuestar. En <b>contactos de grupos</b> va lo que cada hotel publica: casi ninguno publica el nombre del encargado, así que donde no hay correo directo queda el formulario oficial de solicitud.</div>
+
+  <h2>Lectura por destino</h2>
+  <div class="scroll"><table id="summary"></table></div>
+
+  <h2>Hoteles</h2>
+  <div class="bar">
+    <div class="chips" id="fDest"></div>
+    <div class="chips" id="fFit"></div>
+    <label>Ordenar
+      <select id="sort">
+        <option value="prio">Prioridad de destino</option>
+        <option value="price">Tarifa de referencia (menor primero)</option>
+        <option value="rooms">Habitaciones (mayor primero)</option>
+      </select>
+    </label>
+    <label title="Qué fracción de la tarifa de habitación doble se asume para una sencilla">Sencilla = <output id="fOut">75</output>% de la doble
+      <input type="range" id="factor" min="60" max="100" step="5" value="75">
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <h2 id="cmpTitle" style="display:none">Comparación lado a lado</h2>
+  <div class="scroll" id="cmpWrap" style="display:none"><table id="cmp"></table></div>
+
+  <h2>Qué sigue</h2>
+  <ol class="steps">
+    <li>Definir con UMA si el alojamiento lo contrata Brutal o el cliente: el brief del 30 de noviembre lo deja a cargo de Grupo UMA.</li>
+    <li>Confirmar noche de llegada. La agenda del brief arranca el 2 de marzo con presentación, cena y gala; con vuelos internacionales ese mismo día el margen es mínimo.</li>
+    <li>Enviar solicitud de grupo a los hoteles marcados como "Cumple": 210 habitaciones (90 dobles, 120 sencillas), plenaria para 300, salón para 30 el 3 de marzo, montajes y horarios.</li>
+    <li>Pedir en la misma solicitud: tarifa neta o comisionable, política de depósito y de liberación de habitaciones, costo del salón y de audiovisuales, y si el plan todo incluido cubre los alimentos dentro del salón.</li>
+    <li>Validar conectividad aérea por destino para 300 personas desde las ciudades de origen de los aliados.</li>
+  </ol>
+
+  <h2>Fuentes</h2>
+  <ul class="src" id="src"></ul>
+
+  <footer>Elaborado por Brutal Agencia · 9 de diciembre de 2026 · Uso interno. Las fotos se cargan desde los sitios de cada hotel y son de su propiedad. Estimados de alojamiento: (90 + 120 × factor de sencilla) × 2 noches × tarifa de referencia; no incluyen impuestos locales, salones, audiovisuales ni traslados.</footer>
+</div>
+
+<div class="cmpbar" id="cmpbar"><span id="cmpCount"></span><button id="cmpGo">Comparar</button><button class="ghost" id="cmpClear">Limpiar</button></div>
+
+<script>
+const DEST = [
+  {id:'puj', name:'Punta Cana', prio:1, read:'El destino con más oferta que cumple sin ajustes: varios resorts todo incluido con centro de convenciones propio y más de 1.000 habitaciones, donde 210 es un bloque pequeño.'},
+  {id:'cun', name:'Cancún', prio:2, read:'Oferta comparable a Punta Cana. Moon Palace, Iberostar Selection y Dreams Jade cubren habitaciones y salones; en Zilara y Marriott falta confirmar número de habitaciones.'},
+  {id:'pty', name:'Ciudad de Panamá', prio:3, read:'Los hoteles de la ciudad no son todo incluido. Las opciones reales están en Playa Bonita (20 a 40 minutos) o en Farallón, a casi dos horas.'},
+  {id:'adz', name:'San Andrés', prio:4, read:'Ningún hotel cubre solo las 210 habitaciones con holgura. El Isleño tendría que entregar el 84 % de su inventario o repartir el grupo entre hoteles de la cadena.'},
+  {id:'smr', name:'Santa Marta', prio:5, read:'Irotama cubre habitaciones y plenaria. El todo incluido es un plan que se contrata, no la modalidad base, y hay que cotizarlo.'}
+];
+const FIT = {ok:'Cumple', warn:'Cumple con reservas', no:'No cumple solo'};
+// price: USD por habitación/noche, 2 adultos, tarifa pública. null = sin dato comparable en plan todo incluido.
+const H = [
+ {id:'hr', d:'puj', n:'Hard Rock Hotel & Casino Punta Cana', fit:'ok', rooms:1882, big:'Centro de convenciones; salón principal hasta 4.000', small:'41 salones, varios de reunión', ai:'Sí', air:'≈35 min de PUJ', p:[440,500], pt:'USD 440 – 500', pn:'Oferta oficial desde USD 219 a 249,50 por persona en doble',
+  note:'Uno de los recintos de convenciones más grandes del país. El bloque es el 11 % del hotel, así que la disponibilidad es la más probable.', img:'https://hotel.hardrock.com/punta-cana/files/6136/Foyer_Lounge_Reception_(1).jpeg', url:'https://hotel.hardrock.com/punta-cana/meetings-and-events.aspx', src:'https://www.godominicanrepublic.com/places-to-stay/hard-rock-hotel--casino-punta-cana-meetings-and-conventions'},
+ {id:'bb', d:'puj', n:'Barceló Bávaro Palace', fit:'ok', rooms:null, big:'Salón Punta Cana 480 m²: 496 teatro · 310 escuela · 336 banquete', small:'Barahona 60 m²: 42 en U · 35 escuela', ai:'Sí', air:'≈20 min de PUJ', p:[330,570], pt:'USD 330 – 570', pn:'Expedia y Travelocity, 1 noche, con impuestos',
+  note:'Centro de convenciones para 5.000 personas en 13 salas divisibles. Permite plenaria, gala y salón de 30 sin compartir espacios.', img:'', url:'https://www.barcelo.com/es-co/barcelo-bavaro-palace/reuniones-y-eventos/', src:'https://www.barcelo.com/es-co/barcelo-bavaro-palace/reuniones-y-eventos/'},
+ {id:'drb', d:'puj', n:'Dreams Royal Beach Punta Cana', fit:'ok', rooms:486, big:'Centro de convenciones 839 m²: 500 personas', small:'Cuatro salones de 70 m² para 30 personas', ai:'Sí', air:'14 km de PUJ', p:[315,690], pt:'USD 315 – 690', pn:'Kayak: rango reservado en las últimas dos semanas; promedio entre semana USD 377',
+  note:'Tiene exactamente el salón de 30 que pide el requerimiento. El bloque es el 43 % del hotel: pedir disponibilidad pronto.', img:'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2025/03/31/1019/DRRPC-P0064-Aerial-View.jpg/DRRPC-P0064-Aerial-View.16x9.jpg?imwidth=1280', url:'https://www.hyatt.com/dreams/es-ES/drrpc-dreams-royal-beach/meetings', src:'https://www.hyatt.com/dreams/es-ES/drrpc-dreams-royal-beach/meetings'},
+ {id:'ziva', d:'puj', n:'Hyatt Ziva Cap Cana', fit:'warn', rooms:375, big:'Salón mayor de 15.403 pies² (≈1.430 m²)', small:'Por confirmar', ai:'Sí', air:'≈15 min de PUJ', p:null, pt:'Por cotizar', pn:'Segmento premium',
+  note:'El más cercano al aeropuerto. El bloque sería el 56 % del hotel; comparte complejo con Hyatt Zilara, que podría absorber parte.', img:'', url:'https://www.hyatt.com/en-US/hotel/dominican-republic/hyatt-ziva-cap-cana/pujif/special-events', src:'https://www.hyatt.com/en-US/hotel/dominican-republic/hyatt-ziva-cap-cana/pujif/special-events'},
+ {id:'alltra', d:'puj', n:'Wyndham Alltra Punta Cana', fit:'warn', rooms:620, big:'380 m² en tres espacios: 300 en conferencia · 200 en banquete', small:'Por confirmar', ai:'Sí', air:'45 km de PUJ', p:null, pt:'Por cotizar', pn:'',
+  note:'Plenaria al límite exacto de 300 y banquete para 200: la cena de gala no cabe bajo techo. Solo como opción económica de respaldo.', img:'', url:'https://www.wyndhamhotels.com/es-xl/wyndham-alltra/punta-cana-dominican-republic/wyndham-alltra-punta-cana-all-inclusive-resort/meetings-events/meetings', src:'https://www.wyndhamhotels.com/es-xl/wyndham-alltra/punta-cana-dominican-republic/wyndham-alltra-punta-cana-all-inclusive-resort/meetings-events/meetings'},
+
+ {id:'moon', d:'cun', n:'Moon Palace Cancún', fit:'ok', rooms:2049, big:'Más de 266.000 pies² de espacio para eventos', small:'Salas de apoyo del Expocenter', ai:'Sí', air:'≈10 min de CUN', p:[450,870], pt:'USD 450 – 870', pn:'Expedia desde USD 450 (dic 2026); Hotels.com USD 866 en marzo',
+  note:'El resort con mayor capacidad para eventos de la zona y el más cercano al aeropuerto. El bloque es el 10 % del hotel.', img:'', url:'https://www.cvent.com/venues/cancun/hotel/moon-palace-cancun/venue-2758223a-d588-4206-a626-cfd6c8eb2f90', src:'https://www.cvent.com/venues/en-US/tulum/hotel/moon-palace-cancun/venue-2758223a-d588-4206-a626-cfd6c8eb2f90'},
+ {id:'ibe', d:'cun', n:'Iberostar Selection Cancún', fit:'ok', rooms:426, big:'Salón mayor de 16.024 pies² (≈1.490 m²)', small:'6 salones; salas desde ≈190 m²', ai:'Sí', air:'≈15 min de CUN', p:[280,365], pt:'USD 280 – 365', pn:'Kayak, Priceline y momondo, promedio por noche',
+  note:'Centro de convenciones frente al mar en plena zona hotelera. La mejor tarifa de referencia de Cancún; el bloque es el 49 % del hotel.', img:'https://apiimg.iberostar.com/uploads/image/80278/crops/21:9/1920/image.jpeg', url:'https://iberostar.com/en/experiences/mice/iberostar-selection-cancun', src:'https://www-eur.cvent.com/venues/es-ES/cancun/hotel/iberostar-selection-cancun/venue-82da0f04-ac06-4bff-abcc-13237bb6524f'},
+ {id:'jade', d:'cun', n:'Dreams Jade Riviera Cancún', fit:'ok', rooms:550, big:'Salón Kukulcán 994 m²: 1.200 personas; salones de 384 y 305 m²', small:'9 espacios, con salas de apoyo', ai:'Sí', air:'Riviera Cancún', p:null, pt:'Por cotizar', pn:'',
+  note:'Salones de sobra para plenaria y gala, más un teatro. Con 550 habitaciones el bloque es el 38 % del hotel. Falta tarifa de grupo.', img:'', url:'https://www.hyatt.com/dreams/es-ES/drjrc-dreams-jade-riviera-cancun/meetings', src:'https://www.hyatt.com/dreams/es-ES/drjrc-dreams-jade-riviera-cancun/meetings'},
+ {id:'zil', d:'cun', n:'Hyatt Zilara Cancún', fit:'warn', rooms:null, big:'Salón Zilara 630 m²: 500 en teatro, divisible en seis', small:'Salas del salón Zilara dividido', ai:'Sí · solo adultos', air:'Zona hotelera', p:null, pt:'Por cotizar', pn:'Segmento premium',
+  note:'Solo adultos, lo que encaja con el público de la convención. Falta confirmar número de habitaciones y tarifas de grupo.', img:'', url:'https://www.hyatt.com/zilara/es-ES/cunia-hyatt-zilara-cancun/meetings', src:'https://www.hyatt.com/zilara/es-ES/cunia-hyatt-zilara-cancun/meetings'},
+ {id:'mcun', d:'cun', n:'Marriott Cancún, An All-Inclusive Resort', fit:'warn', rooms:null, big:'Salón Maya: 800 personas', small:'7 salones de eventos', ai:'Sí', air:'Zona hotelera', p:null, pt:'Por cotizar', pn:'',
+  note:'Salón principal holgado y siete salones en total. Falta confirmar habitaciones y tarifas de grupo.', img:'', url:'https://www.marriott.com/es/hotels/cunmx-marriott-cancun-resort/events/', src:'https://www.marriott.com/es/hotels/cunmx-marriott-cancun-resort/events/'},
+
+ {id:'wpb', d:'pty', n:'The Westin Playa Bonita Panamá', fit:'ok', rooms:611, big:'Westin Grand I, II o III: 350 teatro · 200 escuela cada uno; Grand Ballroom 1.200', small:'Business Boardroom 1: 30 en U · 60 escuela', ai:'Plan opcional', air:'≈20 min de la ciudad', p:[265,265], pt:'Desde USD 265', pn:'Con plan todo incluido; solo alojamiento USD 163 – 227',
+  note:'La opción más sólida de Panamá: 611 habitaciones y más de 6.000 m² de salones. El todo incluido se contrata como plan y en parte es buffet; pedir alcance exacto.', img:'https://cache.marriott.com/content/dam/marriott-renditions/PTYBW/ptybw-exterior-5639-hor-wide.jpg?output-quality=70&interpolation=progressive-bilinear&downsize=1336px:*', url:'https://www.marriott.com/en-us/hotels/ptybw-the-westin-playa-bonita-panama/events', src:'https://www.marriott.com/en-us/hotels/ptybw-the-westin-playa-bonita-panama/events'},
+ {id:'dpb', d:'pty', n:'Dreams Playa Bonita Panamá', fit:'warn', rooms:307, big:'Salón principal 982 m²; secciones de 271 a 280 m² para 340 – 350', small:'Salones de 43 a 59 m² para 50 – 65', ai:'Sí', air:'≈40 min de PTY', p:[175,350], pt:'USD 175 – 350', pn:'Kayak promedio USD 258 – 266; Hotels.com USD 350 en marzo',
+  note:'Todo incluido de base y salones suficientes, pero el bloque es el 68 % del hotel: en la práctica una toma casi total.', img:'https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2021/10/20/0853/DDPBP-P0001-Aerial-Exterior.jpg/DDPBP-P0001-Aerial-Exterior.4x3.jpg?imwidth=1280', url:'https://www.hyatt.com/dreams/es-ES/ddpbp-playa-bonita-panama/meetings', src:'https://www.hyatt.com/dreams/es-ES/ddpbp-playa-bonita-panama/meetings'},
+ {id:'dec', d:'pty', n:'Grand Decameron Panamá (Farallón)', fit:'warn', rooms:852, big:'Las Esclusas: 550 · Las Islas: 450', small:'Centros divisibles en diez salas', ai:'Sí', air:'≈1 h 45 desde la ciudad', p:null, pt:'Por cotizar', pn:'',
+  note:'Cumple en habitaciones y salones, pero no está en Ciudad de Panamá: queda en la costa pacífica, a casi dos horas por carretera.', img:'', url:'https://www.cvent.com/venues/rio-hato/hotel/grand-decameron-panama-a-trademark-all-inclusive-resort/venue-bad0575b-7dac-451e-a8ad-406f5f235fb1', src:'https://www-eur.cvent.com/venues/es-ES/r%C3%ADo-hato/hotel/grand-decameron-panama-a-trademark-all-inclusive-resort/venue-bad0575b-7dac-451e-a8ad-406f5f235fb1?p=0'},
+
+ {id:'isl', d:'adz', n:'Decameron Isleño', fit:'warn', rooms:250, big:'Centro de convenciones propio; aforo publicado de 1.200', small:'Por confirmar', ai:'Sí', air:'≈5 min de ADZ', p:[250,295], pt:'USD 250 – 295', pn:'Kayak y momondo, precio por noche',
+  note:'El único de la isla con centro de convenciones grande y todo incluido. El bloque es el 84 % del hotel; lo realista es repartir con otros Decameron.', img:'', url:'https://www.wyndhamhotels.com/es-xl/trademark/san-andres-colombia/decameron-isleno-a-trademark-all-inclusive/overview', src:'https://www-eur.cvent.com/venues/cabarete/resort/decameron-isle%C3%B1o/venue-a5501cf5-35ad-497b-949c-d39f6e2792fe'},
+ {id:'mar', d:'adz', n:'Decameron Marazul', fit:'no', rooms:null, big:'Centro de convenciones: 190 · auditorio 170', small:'40 en U · 50 en espina', ai:'Sí', air:'Sector San Luis', p:[185,271], pt:'USD 185 – 271', pn:'momondo: ofertas desde USD 185, promedio USD 271',
+  note:'El salón no llega a 300. Sirve para alojar parte del grupo si la plenaria se hace en el Isleño.', img:'https://www.decameron.com/media/uploads/cms_apps/imagenes/marazul-eventos-roiback.webp?q=pr:sharp/rs:fill/w:1280/h:600/g:ce/f:webp', url:'https://www.decameron.com/en/hotels/san-andres-island/decameron-marazul/events', src:'https://www.decameron.com/en/hotels/san-andres-island/decameron-marazul/events'},
+ {id:'ghl', d:'adz', n:'GHL Relax Hotel Sunrise', fit:'no', rooms:170, big:'Conectado al centro de convenciones; salón mayor ≈440 m², 500 sentados', small:'7 salones', ai:'No de base', air:'Centro de San Andrés', p:null, pt:'≈EUR 144 sin todo incluido', pn:'Logitravel, agosto 2026',
+  note:'Buen recinto para la plenaria, pero 170 habitaciones no alcanzan y no opera en todo incluido. Solo como sede de salones.', img:'', url:'https://www.cvent.com/venues/san-andres/hotel/ghl-hotel-sunrise/venue-d49e2cfe-9e85-48df-b8eb-96a50c6abbf6', src:'https://cvent.com/venues/san-andres/hotel/ghl-hotel-sunrise/venue-d49e2cfe-9e85-48df-b8eb-96a50c6abbf6'},
+
+ {id:'iro', d:'smr', n:'Irotama Resort', fit:'warn', rooms:547, big:'Gran Salón 540 m²: 550 teatro · 220 escuela', small:'Salones de apoyo para 35 – 40 en escuela', ai:'Plan opcional', air:'3,4 km de SMR', p:null, pt:'USD 80 – 120 sin todo incluido', pn:'Kayak; el plan todo incluido se cotiza aparte',
+  note:'Cubre habitaciones y plenaria con holgura. En montaje escuela el Gran Salón queda en 220: para 300 habría que ir a teatro o mesas redondas.', img:'https://images.cvent.com/CSN/7f2fa22d-d6ba-43be-a724-dbfea2bf1ae0/images/5cff2a88dc954d2ba8ca311017893f49_LARGE!_!0311e59e94343173fc7e07cd5e8aa369.jpg?d=1280&f=webp&lossless=false', url:'https://www.cvent.com/venues/es-ES/santa-marta/resort/irotama-resort/venue-7f2fa22d-d6ba-43be-a724-dbfea2bf1ae0', src:'https://www.cvent.com/venues/es-ES/santa-marta/resort/irotama-resort/venue-7f2fa22d-d6ba-43be-a724-dbfea2bf1ae0'},
+ {id:'zua', d:'smr', n:'Zuana Beach Resort', fit:'warn', rooms:330, big:'Gran Salón Bolívar: 600 en teatro; Auditorio Torre II y Zuana: 200 cada uno', small:'Arrecifes 110 en escuela; Cinto 15 en junta', ai:'Por confirmar', air:'2,5 km de SMR', p:null, pt:'USD 145 – 203', pn:'Kayak, rango reservado; plan de alimentación por confirmar',
+  note:'El bloque es el 64 % del hotel y opera en buena parte como tiempo compartido, lo que suele limitar inventario para grupos.', img:'', url:'https://www.cvent.com/venues/santa-marta/resort/hotel-zuana-beach-resort/venue-76900fec-af4b-44d3-a147-6c6ad5e53b9b', src:'https://www.successfulmeetings.com/Meeting-Event-Venues/Santa-Marta-Colombia/Convention-Hotel/Zuana-Beach-Resort-p54553213'},
+ {id:'est', d:'smr', n:'Estelar Santamar Hotel & Centro de Convenciones', fit:'no', rooms:134, big:'12 salones de 20 a 1.200 personas', small:'Salones desde 20 personas', ai:'No de base', air:'8 km de SMR', p:null, pt:'USD 92 – 115 sin todo incluido', pn:'Kayak, rango reservado',
+  note:'El centro de convenciones con más salones de esta lista en Santa Marta, pero con 134 habitaciones. Funciona como sede de salones con el grupo alojado en hoteles vecinos.', img:'', url:'https://hotelesestelar.com/en/node/233', src:'https://www.eltiempo.com/colombia/santa-marta-tiene-hoteles-para-todos-261200'}
+];
+
+// Contactos de grupos y fotos de salones. c: líneas [etiqueta, texto, enlace]; g: [url, pie de foto]
+const X = {
+ hr:{c:[['Solicitud de grupo','Formulario Meetings & Events','https://hotel.hardrock.com/punta-cana/request-information.aspx'],['Ventas globales de eventos','Josh Dlabal, Director Global Sales – Meetings and Events · +1 630 618 9331','https://hotel.hardrock.com/meetings-and-events-contact.aspx'],['Hotel','+1 809 687 0000 · reservas +1 855 537 4129','']],
+     g:[['https://hotel.hardrock.com/punta-cana/files/6136/Foyer_Lounge_Reception_(1).jpeg','Foyer del centro de convenciones']]},
+ bb:{c:[['Correo del hotel','bavaro@barcelo.com','mailto:bavaro@barcelo.com'],['Teléfono','+1 809 686 5797 (reservas)',''],['Sin nombre publicado','Pedir que lo remitan a Grupos y Convenciones','https://www.barcelo.com/es-co/barcelo-bavaro-palace/reuniones-y-eventos/']],g:[]},
+ drb:{c:[['Correo de eventos','dubraska.tifa1@secretsresorts.com','mailto:dubraska.tifa1@secretsresorts.com'],['Teléfono','+1 809 552 1010','']],g:[]},
+ ziva:{c:[['Solicitud de grupo','Formulario en la página de eventos del hotel','https://www.hyatt.com/en-US/hotel/dominican-republic/hyatt-ziva-cap-cana/pujif/special-events']],g:[]},
+ alltra:{c:[['Solicitud de grupo','Formulario en la página de reuniones del hotel','https://www.wyndhamhotels.com/es-xl/wyndham-alltra/punta-cana-dominican-republic/wyndham-alltra-punta-cana-all-inclusive-resort/meetings-events/meetings']],g:[]},
+ moon:{c:[['Solicitud de grupo','Palace Resorts Meetings','https://meetings.palaceresorts.com'],['Hotel','+52 998 881 6000','']],
+     g:[['https://csn-integration-static.socialtables.com/13563/1710465-latest-room-image-onsite-small.png','Universal Ballroom y foyer'],['https://csn-integration-static.socialtables.com/13563/1050253-latest-room-image-onsite-small.png','Mars Ballroom'],['https://csn-integration-static.socialtables.com/13563/1050241-latest-room-image-onsite-small.png','Galactic Ballroom']]},
+ ibe:{c:[['Correo de eventos, América','meetingsandevents.ame@iberostar.com (verificar: en el sitio también aparece sin la «s»)','mailto:meetingsandevents.ame@iberostar.com'],['Solicitud de grupo','Formulario de reuniones Iberostar','https://www.iberostar.com/en/meetings_searchs/new/']],g:[]},
+ jade:{c:[['Correo de eventos','joseluis.cervantes@dreamsresorts.com','mailto:joseluis.cervantes@dreamsresorts.com'],['Teléfono','+52 998 872 8888','']],
+     g:[['https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2024/02/29/1532/DRJRC-P0103-Ballroom-Event-Setup.jpg/DRJRC-P0103-Ballroom-Event-Setup.4x3.jpg?imwidth=1280','Salón de baile montado'],['https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2022/06/20/1245/DRJRC-P0049-Theater.jpg/DRJRC-P0049-Theater.16x9.jpg?imwidth=1280','Teatro'],['https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2024/02/29/1532/DRJRC-P0104-Breakout-Room.jpg/DRJRC-P0104-Breakout-Room.16x9.jpg?imwidth=1280','Sala de apoyo']]},
+ zil:{c:[['Solicitud de grupo','Formulario en la página de reuniones del hotel','https://www.hyatt.com/zilara/es-ES/cunia-hyatt-zilara-cancun/meetings']],g:[]},
+ mcun:{c:[['Solicitud de grupo','Formulario en la página de eventos del hotel','https://www.marriott.com/es/hotels/cunmx-marriott-cancun-resort/events/']],g:[]},
+ wpb:{c:[['Solicitud de grupo','Formulario de eventos Marriott','https://www.marriott.com/meetings/erfp-schedule-meeting.mi?marshaCode=ptybw'],['Hotel','+507 304 6600','']],g:[]},
+ dpb:{c:[['Correo de eventos','nohelia.giron@dreamsresorts.com','mailto:nohelia.giron@dreamsresorts.com'],['Teléfono','+507 211 8600','']],
+     g:[['https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2026/08/03/1307/DDPBP-P0020-Dreams-Playa-Bonita-Panama.jpg/DDPBP-P0020-Dreams-Playa-Bonita-Panama.16x9.jpg?imwidth=1280','Espacio para eventos']]},
+ dec:{c:[['Solicitud de grupo','Formulario de eventos Decameron','https://www.decameron.com/en/formulario-eventos/'],['WhatsApp Decameron','+1 855 308 0375','']],
+     g:[['https://images.cvent.com/csn/bad0575b-7dac-451e-a8ad-406f5f235fb1/images/7598ac804afa4c5caf2bff28a5292d19_large!_!d31dcb99b8ea79f2e78366f6f7916d7a.jpg?d=1280&f=webp&lossless=false','Centro de convenciones Las Esclusas'],['https://images.cvent.com/csn/bad0575b-7dac-451e-a8ad-406f5f235fb1/images/41fe4f0e24db41dbaa06b67f39725e48_large!_!a2b8bed323eb81f5b0b7ab9aa747d361.jpg?d=1280&f=webp&lossless=false','Salón Miraflores 1'],['https://images.cvent.com/csn/bad0575b-7dac-451e-a8ad-406f5f235fb1/images/bb4382446a3b437ca0e9ed2e211a8916_large!_!9392e958bddaa242cc06bec55c73513a.jpg?d=1280&f=webp&lossless=false','Salones Miraflores 1 y 2']]},
+ isl:{c:[['Solicitud de grupo','Formulario de eventos Decameron','https://www.decameron.com/en/formulario-eventos/'],['WhatsApp Decameron','+1 855 308 0375','']],g:[]},
+ mar:{c:[['Solicitud de grupo','Formulario de eventos Decameron','https://www.decameron.com/en/formulario-eventos/'],['WhatsApp Decameron','+1 855 308 0375','']],g:[]},
+ ghl:{c:[['Solicitud de grupo','Botón de contacto en la ficha de Cvent','https://www.cvent.com/venues/san-andres/hotel/ghl-hotel-sunrise/venue-d49e2cfe-9e85-48df-b8eb-96a50c6abbf6']],
+     g:[['https://images.cvent.com/CSN/d49e2cfe-9e85-48df-b8eb-96a50c6abbf6/images/32e21d88843f4e25b4d7eedbfc0a852b!_!4cb22146b0d3afce28859be0726aaba0.jpg?d=1280&f=webp&lossless=false','Galería del hotel'],['https://images.cvent.com/CSN/d49e2cfe-9e85-48df-b8eb-96a50c6abbf6/images/f9ebfa667d554249a42bf5825e71d0e9!_!b0b509378ffe79bdb1197b304ff4454e.jpg?d=1280&f=webp&lossless=false','Galería del hotel']]},
+ iro:{c:[['Solicitud de grupo','Cotización desde la ficha de Cvent','https://www.cvent.com/venues/es-ES/santa-marta/resort/irotama-resort/venue-7f2fa22d-d6ba-43be-a724-dbfea2bf1ae0'],['Sin contacto publicado','No encontré correo ni teléfono de eventos','']],
+     g:[['https://images.cvent.com/CSN/7f2fa22d-d6ba-43be-a724-dbfea2bf1ae0/images/cb1ed5b614e6459d82654616b736bbe0_LARGE!_!e9177298c09cbba50271d1824ecd3147.jpg?d=1280&f=webp&lossless=false','Galería del hotel'],['https://images.cvent.com/CSN/7f2fa22d-d6ba-43be-a724-dbfea2bf1ae0/images/fa7328150e89448fa03215c6703e3d79_LARGE!_!5e86721d65c619af6b9b0e4bb5d4136d.jpg?d=1280&f=webp&lossless=false','Galería del hotel']]},
+ zua:{c:[['Correo del hotel','info@zuana.com.co','mailto:info@zuana.com.co'],['Teléfono','+57 323 599 6470',''],['Página de eventos','zuana.com/eventos','https://www.zuana.com/eventos']],
+     g:[['https://images.cvent.com/CSN/76900fec-af4b-44d3-a147-6c6ad5e53b9b/images/23fee97e0b824d10b042653efd89d65b_LARGE!_!ae7bedd7aaa89a5d007e4410ca6c088b.jpg?d=1280&f=webp&lossless=false','Galería del hotel'],['https://images.cvent.com/CSN/76900fec-af4b-44d3-a147-6c6ad5e53b9b/images/3510bb46fe554e499b322982d607b585_LARGE!_!314f6de5b9f80efb1e798d5ae4f30ef2.jpg?d=1280&f=webp&lossless=false','Galería del hotel']]},
+ est:{c:[['Teléfono del hotel','+57 605 432 8181',''],['Sin contacto de eventos publicado','Pedir que lo remitan a Eventos y Convenciones','https://hotelesestelar.com/en/node/233']],g:[]}
+};
+const NEED = 210;
+const $ = s => document.querySelector(s);
+const fmt = n => 'USD ' + Math.round(n).toLocaleString('es-CO');
+let state = {dest:'all', fit:'all', sort:'prio', factor:.75, sel:new Set()};
+
+function estimate(h){
+  if(!h.p) return null;
+  const eq = (90 + 120*state.factor) * 2;
+  return [eq*h.p[0], eq*h.p[1]];
+}
+function share(h){ return h.rooms ? Math.round(NEED/h.rooms*100) : null; }
+function dname(id){ return DEST.find(d=>d.id===id).name; }
+function dprio(id){ return DEST.find(d=>d.id===id).prio; }
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+function gal(h){
+  const g=(X[h.id]||{}).g||[]; if(!g.length) return '';
+  return '<div class="gal">'+g.map(([u,c])=>`<a href="${u}" target="_blank" rel="noopener" title="${esc(c)}"><img src="${u}" alt="${esc(c)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>${esc(c)}</span></a>`).join('')+'</div>';
+}
+function contact(h){
+  const c=(X[h.id]||{}).c||[]; if(!c.length) return '';
+  return '<div class="ct"><span class="cth">Contacto de grupos</span>'+c.map(([l,t,u])=>`<div><i>${esc(l)}</i>${u?`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</div>`).join('')+'</div>';
+}
+function contactText(h){ return ((X[h.id]||{}).c||[]).map(([l,t,u])=>`<div><b>${esc(l)}:</b> ${u?`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}</div>`).join(''); }
+function chips(el, items, key){
+  el.innerHTML = '';
+  items.forEach(([v,l])=>{
+    const b=document.createElement('button'); b.className='chip'; b.textContent=l;
+    b.setAttribute('aria-pressed', state[key]===v);
+    b.onclick=()=>{ state[key]=v; draw(); };
+    el.appendChild(b);
+  });
+}
+function summary(){
+  let html='<tr><th>Prioridad</th><th>Destino</th><th>Opciones</th><th>Tarifa de referencia</th><th>Lectura</th></tr>';
+  DEST.forEach(d=>{
+    const hs=H.filter(h=>h.d===d.id), ok=hs.filter(h=>h.fit==='ok').length, w=hs.filter(h=>h.fit==='warn').length;
+    const ps=hs.filter(h=>h.p).flatMap(h=>h.p);
+    const range=ps.length? 'USD '+Math.min(...ps)+' – '+Math.max(...ps) : 'Por cotizar';
+    html+=`<tr><td>${d.prio}</td><td><b>${d.name}</b></td><td><span class="tag ok">${ok} cumplen</span> <span class="tag warn">${w} con reservas</span></td><td>${range}</td><td>${esc(d.read)}</td></tr>`;
+  });
+  $('#summary').innerHTML=html;
+}
+function draw(){
+  chips($('#fDest'), [['all','Todos'], ...DEST.map(d=>[d.id, d.prio+'. '+d.name])], 'dest');
+  chips($('#fFit'), [['all','Cualquier ajuste'],['ok',FIT.ok],['warn',FIT.warn],['no',FIT.no]], 'fit');
+  let list=H.filter(h=>(state.dest==='all'||h.d===state.dest)&&(state.fit==='all'||h.fit===state.fit));
+  const order={ok:0,warn:1,no:2};
+  if(state.sort==='prio') list.sort((a,b)=>dprio(a.d)-dprio(b.d)||order[a.fit]-order[b.fit]);
+  if(state.sort==='price') list.sort((a,b)=>(a.p?a.p[0]:1e9)-(b.p?b.p[0]:1e9));
+  if(state.sort==='rooms') list.sort((a,b)=>(b.rooms||0)-(a.rooms||0));
+  const g=$('#grid'); g.innerHTML='';
+  if(!list.length){ g.innerHTML='<p>Ningún hotel con ese filtro.</p>'; }
+  list.forEach(h=>{
+    const e=estimate(h), s=share(h);
+    const c=document.createElement('article'); c.className='card';
+    c.innerHTML=`
+      <div class="ph">${h.img?`<img src="${h.img}" alt="${esc(h.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+        <div class="noimg">${h.img?'':'Fotos en el sitio del hotel'}</div><span class="dest">${dname(h.d)}</span></div>
+      <div class="body">
+        <div><span class="tag ${h.fit}">${FIT[h.fit]}</span></div>
+        <h3>${esc(h.n)}</h3>
+        <div class="kv">
+          <div><span>Habitaciones</span><b>${h.rooms?h.rooms.toLocaleString('es-CO'):'Por confirmar'}</b></div>
+          <div><span>Bloque de 210</span><b>${s!==null?s+' % del hotel':'—'}</b></div>
+          <div><span>Todo incluido</span><b>${esc(h.ai)}</b></div>
+          <div><span>Aeropuerto</span><b>${esc(h.air)}</b></div>
+          <div style="grid-column:1/-1"><span>Plenaria 300</span><b>${esc(h.big)}</b></div>
+          <div style="grid-column:1/-1"><span>Salón 30</span><b>${esc(h.small)}</b></div>
+          <div style="grid-column:1/-1"><span>Tarifa pública · habitación/noche</span><b>${esc(h.pt)}</b>${h.pn?`<div style="font-size:12px;color:var(--mute)">${esc(h.pn)}</div>`:''}</div>
+        </div>
+        ${e?`<div class="est">Alojamiento estimado del grupo, 2 noches<br><b>${fmt(e[0])}${e[1]!==e[0]?' – '+fmt(e[1]):' o más'}</b></div>`:''}
+        <p class="note">${esc(h.note)}</p>
+        ${gal(h)}
+        ${contact(h)}
+        <div class="foot">
+          <label><input type="checkbox" ${state.sel.has(h.id)?'checked':''} data-id="${h.id}"> Comparar</label>
+          <span><a href="${h.url}" target="_blank" rel="noopener">Salones y fotos</a> · <a href="${h.src}" target="_blank" rel="noopener">Fuente</a></span>
+        </div>
+      </div>`;
+    c.querySelector('input').onchange=ev=>{ ev.target.checked?state.sel.add(h.id):state.sel.delete(h.id); bar(); if($('#cmpWrap').style.display!=='none') compare(); };
+    g.appendChild(c);
+  });
+  bar();
+  if($('#cmpWrap').style.display!=='none') compare();
+}
+function bar(){
+  const n=state.sel.size; $('#cmpbar').style.display=n?'flex':'none';
+  $('#cmpCount').textContent=n+(n===1?' hotel seleccionado':' hoteles seleccionados');
+}
+function compare(){
+  const hs=H.filter(h=>state.sel.has(h.id));
+  const show=hs.length>0;
+  $('#cmpWrap').style.display=$('#cmpTitle').style.display=show?'':'none';
+  if(!show) return;
+  const rows=[
+    ['Destino',h=>dname(h.d)],
+    ['Ajuste',h=>`<span class="tag ${h.fit}">${FIT[h.fit]}</span>`],
+    ['Habitaciones',h=>h.rooms?h.rooms.toLocaleString('es-CO'):'Por confirmar'],
+    ['Bloque de 210',h=>share(h)!==null?share(h)+' % del hotel':'—'],
+    ['Todo incluido',h=>esc(h.ai)],
+    ['Plenaria 300',h=>esc(h.big)],
+    ['Salón 30',h=>esc(h.small)],
+    ['Aeropuerto',h=>esc(h.air)],
+    ['Tarifa pública',h=>esc(h.pt)],
+    ['Alojamiento estimado',h=>{const e=estimate(h);return e?fmt(e[0])+(e[1]!==e[0]?' – '+fmt(e[1]):' o más'):'Por cotizar';}],
+    ['Contacto de grupos',h=>contactText(h)||'—'],
+    ['Observación',h=>esc(h.note)]
+  ];
+  let html='<tr><th></th>'+hs.map(h=>`<th>${esc(h.n)}</th>`).join('')+'</tr>';
+  rows.forEach(([l,f])=>{ html+=`<tr><td>${l}</td>`+hs.map(h=>`<td>${f(h)}</td>`).join('')+'</tr>'; });
+  $('#cmp').innerHTML=html;
+}
+$('#sort').onchange=e=>{state.sort=e.target.value;draw();};
+$('#factor').oninput=e=>{state.factor=e.target.value/100;$('#fOut').textContent=e.target.value;draw();};
+$('#cmpGo').onclick=()=>{compare();$('#cmpTitle').scrollIntoView({behavior:'smooth'});};
+$('#cmpClear').onclick=()=>{state.sel.clear();draw();compare();};
+$('#src').innerHTML=H.map(h=>`<li><a href="${h.src}" target="_blank" rel="noopener">${esc(h.n)}</a></li>`).join('');
+summary(); draw();
+</script>
+</body>
+</html>
